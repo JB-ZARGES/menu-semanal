@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menú de la semana</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cocina de casa, clara y práctica, se lee con las manos ocupadas
+   IDEA: la ficha de receta pegada en la nevera, con el día de hoy delante
+   PICTURE: la tarjeta de hoy, grande, con pasos que se tachan
+   COLOUR and TYPE: rojo tomate dominante en la cabecera, blanco, tinta oscura, verde lechuga solo para lo hecho; Rubik
+   LAYOUT: cabecera con semana y pestañas de días, tarjeta del día, lista y avisos en pestañas aparte */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1d1714,#f4ece8);--soft:light-dark(#6b5d56,#b9aaa2);--card:light-dark(#fff6f2,#231a17);--line:light-dark(#f0dcd3,#3a2b26);--tom:#d8432f;--tomd:light-dark(#b8321f,#ff7a63);--leaf:light-dark(#2f7a3e,#7fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--tom);color:#fff;padding:20px max(5vw,16px) 0}
+header h1{margin:0;font-size:clamp(26px,5vw,40px);line-height:1.1;font-weight:700;text-wrap:balance}
+header p{margin:4px 0 14px;opacity:.9;font-size:15px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+nav button{flex:none;min-height:44px;padding:6px 14px;border:0;border-radius:22px;background:rgba(255,255,255,.18);color:#fff;font:500 15px Rubik,sans-serif;cursor:pointer}
+nav button.on{background:#fff;color:var(--tom)}
+nav button.hoy::after{content:" · hoy";font-weight:700}
+nav button:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+main{max-width:860px;margin:0 auto;padding:20px max(5vw,16px) 48px}
+.aviso{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:18px;font-size:15px}
+.aviso b{color:var(--tomd)}
+.dia h2{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 4px}
+.dia .fecha{color:var(--soft);margin:0 0 18px}
+.plato{border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px;background:var(--card)}
+.plato .tipo{font-size:13px;font-weight:700;color:var(--tomd);text-transform:none;margin:0}
+.plato h3{margin:2px 0 6px;font-size:22px;line-height:1.2}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tags span{font-size:13px;padding:2px 10px;border-radius:12px;border:1px solid var(--line);white-space:nowrap}
+.plato h4{margin:14px 0 6px;font-size:15px;color:var(--soft);font-weight:500}
+.plato ul{margin:0;padding-left:20px}
+ol.pasos{list-style:none;margin:0;padding:0;counter-reset:p}
+ol.pasos li{counter-increment:p;margin:0 0 8px}
+ol.pasos label{display:grid;grid-template-columns:44px 1fr;gap:6px;align-items:start;cursor:pointer;padding:6px 0}
+ol.pasos input{appearance:none;width:32px;height:32px;margin:0 6px;border:2px solid var(--tomd);border-radius:50%;display:grid;place-items:center;cursor:pointer}
+ol.pasos input::before{content:counter(p);font:700 14px Rubik,sans-serif;color:var(--tomd)}
+ol.pasos input:checked{background:var(--leaf);border-color:var(--leaf)}
+ol.pasos input:checked::before{content:"✓";color:#fff}
+ol.pasos input:checked+span{color:var(--soft);text-decoration:line-through}
+.prep{border-left:4px solid var(--tom);padding:10px 14px;background:var(--card);border-radius:0 12px 12px 0;margin-top:6px}
+.prep b{display:block;font-size:14px;color:var(--tomd)}
+.lista h2,.avisos h2{font-size:28px;margin:0 0 6px}
+.lista section{margin-bottom:16px}
+.lista h3{font-size:16px;color:var(--tomd);margin:12px 0 4px}
+.lista label{display:flex;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--line);cursor:pointer}
+.lista input{width:22px;height:22px;accent-color:var(--leaf);flex:none}
+.lista .pr{margin-left:auto;white-space:nowrap;color:var(--soft);font-size:15px}
+.tot{font-weight:700;display:flex;justify-content:space-between;padding:12px 0}
+.avisos li{margin-bottom:10px}
+.nota{font-size:13px;color:var(--soft);margin-top:24px}
+.reset{margin-top:8px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px Rubik,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.dia,.lista,.avisos{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Menú de la semana</h1>
+  <p id="sub">Semana del 7 al 13 de diciembre de 2026 · para 2</p>
+  <nav id="tabs" aria-label="Días"></nav>
+</header>
+<main id="main"></main>
+<script>
+{
+const SEMANA={inicio:"2026-12-07",id:"2026-12-07"};
+const DIAS=[
+{n:"Lunes",f:"7 de diciembre",p:[{t:"Cena",h:"Merluza al horno con patata y ensalada",m:"25 min",g:["pescado","sin espinas"],
+ i:["Corazones de merluza sin piel ni espinas: unos 300 g (descongelados)","2 patatas medianas","1 diente de ajo","½ limón","Aceite de oliva y sal","Lechuga y 1 tomate para la ensalada"],
+ s:["Precalienta el horno a 200 °C.","Pela las patatas y córtalas en dados. Ponlas en un recipiente con un chorrito de agua, tápalo y mételo 8 min al microondas.","Escúrrelas, pásalas a una bandeja de horno con aceite y sal y hornéalas 10 min.","Pon la merluza encima con el ajo picado, aceite, sal y el zumo del limón. Hornea 12-15 min, hasta que esté blanca por dentro y se separe en láminas.","Mientras, lava muy bien la lechuga y el tomate, córtalos y alíñalos."]}],
+ pr:"Nada especial. Mañana toca pollo: ya está en la nevera."},
+{n:"Martes",f:"8 de diciembre",p:[{t:"Cena",h:"Pechuga de pollo a la plancha con arroz y ensalada de tomate",m:"20 min",g:["proteico"],
+ i:["300 g de pechuga fileteada (la mitad del paquete)","160 g de arroz","2 tomates","Aceite de oliva y sal"],
+ s:["Cuece el arroz en abundante agua con sal el tiempo que indique el paquete (unos 15-17 min) y escúrrelo.","Calienta bien la plancha o sartén con un poco de aceite.","Sala los filetes y hazlos 3-4 min por cada lado, hasta que por dentro no quede nada rosa.","Lava los tomates, córtalos en rodajas y alíñalos con aceite y sal."]}],
+ pr:"Congela hoy el resto de la pechuga (unos 335 g) para los wraps del viernes."},
+{n:"Miércoles",f:"9 de diciembre",p:[{t:"Cena",h:"Tortilla francesa de queso con ensalada",m:"15 min",g:["rápido"],
+ i:["4 huevos","40 g de queso rallado emmental","Aceite y sal","Lechuga y 1 tomate"],
+ s:["Bate 2 huevos con una pizca de sal.","Echa el huevo en una sartén pequeña con un poco de aceite a fuego medio.","Cuando empiece a cuajar, pon la mitad del queso y dobla la tortilla.","Déjala hasta que esté bien cuajada por dentro: nada de huevo líquido. Repite con los otros 2 huevos.","Lava muy bien la lechuga y el tomate y prepara la ensalada."]}],
+ pr:"Pasa el salmón del congelador a la nevera para que esté descongelado mañana."},
+{n:"Jueves",f:"10 de diciembre",p:[{t:"Cena",h:"Salmón al horno con patatas",m:"25 min",g:["pescado","sin espinas"],
+ i:["Lomo de salmón sin piel, 250 g (descongelado)","2 patatas medianas","1 diente de ajo","½ limón","Aceite de oliva y sal"],
+ s:["Precalienta el horno a 200 °C.","Patatas en dados, 8 min al microondas tapadas con un chorrito de agua.","Pásalas a la bandeja con aceite y sal y hornéalas 10 min.","Corta el salmón en 2 trozos y ponlo encima con ajo picado, aceite, sal y limón. Hornea 12-15 min, hasta que esté opaco por dentro."]}],
+ pr:"Pasa la pechuga que congelaste del congelador a la nevera para los wraps de mañana."},
+{n:"Viernes",f:"11 de diciembre",p:[{t:"Cena",h:"Wraps de pollo con lechuga, tomate y queso",m:"20 min",g:["rápido"],
+ i:["335 g de pechuga (la que congelaste)","4 tortillas de trigo","Lechuga y 1 tomate","40 g de queso rallado","1 diente de ajo, aceite y sal"],
+ s:["Corta la pechuga en tiras.","Hazlas en la sartén con aceite, el ajo picado y sal 6-8 min, hasta que estén bien hechas por dentro.","Calienta cada tortilla unos 20 s por lado en una sartén seca.","Lava muy bien la lechuga y el tomate y córtalos.","Rellena las tortillas con pollo, lechuga, tomate y queso y enróllalas."]}],
+ pr:"Mira la fecha de la carne picada: se usa mañana en las dos comidas."},
+{n:"Sábado",f:"12 de diciembre",p:[
+ {t:"Comida",h:"Macarrones con carne picada y tomate (sin cebolla)",m:"30 min",g:["pasta"],
+ i:["200 g de macarrones","250 g de carne picada de vacuno (la mitad)","1 bote de tomate triturado (390 g)","1 diente de ajo","Orégano, aceite y sal"],
+ s:["Pon a hervir agua con sal y cuece los macarrones el tiempo del paquete.","En una sartén con aceite, dora el ajo picado 1 min.","Añade la carne y cocínala unos 8 min, deshaciéndola, hasta que no quede nada rosa.","Echa el tomate, sal y orégano y deja 10 min a fuego lento.","Escurre la pasta y mézclala con la salsa."]},
+ {t:"Cena",h:"Hamburguesas caseras con ensalada",m:"25 min",g:["proteico"],
+ i:["250 g de carne picada de vacuno (el resto)","1 huevo","½ diente de ajo muy picado","2 panes de hamburguesa","Lechuga y 1 tomate","Sal"],
+ s:["Mezcla la carne con el huevo, el ajo y sal. Forma 2 hamburguesas no muy gruesas.","Hazlas en la plancha a fuego medio 5-6 min por lado, hasta que el centro no esté nada rosa.","Tuesta un poco el pan.","Monta con lechuga y tomate bien lavados."]}],
+ pr:"Pasa el bacalao del congelador a la nevera para la cena de mañana."},
+{n:"Domingo",f:"13 de diciembre",p:[
+ {t:"Comida",h:"Traseros de pollo al horno con patatas",m:"55 min",g:["lleva pimentón (una pizca)"],
+ i:["Traseros de pollo, 800 g","3 patatas","1 limón","2 dientes de ajo","¼ de cucharadita de pimentón dulce","Aceite de oliva y sal"],
+ s:["Precalienta el horno a 200 °C.","Corta las patatas en rodajas y repártelas en la bandeja con aceite y sal.","Pon el pollo encima con sal, ajo picado, la pizca de pimentón y el zumo del limón.","Hornea 45-50 min, dándole la vuelta a mitad.","Está listo cuando junto al hueso no queda nada rosa y el jugo sale transparente."]},
+ {t:"Cena",h:"Bacalao al horno con tomate y arroz",m:"25 min",g:["pescado","sin espinas"],
+ i:["Lomos de bacalao, 300 g (descongelados)","2 tomates","1 diente de ajo","160 g de arroz","Aceite de oliva y sal"],
+ s:["Cuece el arroz como el martes (unos 15-17 min) y escúrrelo.","Precalienta el horno a 200 °C. Ralla los tomates en una fuente con aceite, ajo picado y sal.","Pon el bacalao encima y hornéalo unos 15 min, hasta que esté opaco y se separe en láminas.","Sirve el bacalao con su tomate y el arroz al lado."]}],
+ pr:"Fin de la semana. Pídeme el menú de la próxima."}
+];
+const LISTA=[
+["Pescado",[["La Sirena Corazones de merluza sin piel y sin espinas 480 g","7,99 €"],["Lomo de salmón sin piel 250 g","7,99 €"],["Lomos de bacalao congelado 300 g","7,79 €"]]],
+["Carne y huevos",[["Coren Pechuga fileteada de pollo 635 g","5,95 €"],["Coren Traseros de pollo 800 g","4,04 €"],["ElPozo Picada de vacuno 500 g","5,49 €"],["Roig 12 huevos L","3,55 €"]]],
+["Fruta y ensalada",[["Cogollo lechuga romana 580 g","1,96 €"],["Tomate pera 950 g","1,90 €"],["Patata lavada 3 kg","3,37 €"],["Limón 1 kg","2,19 €"],["Ajos 230 g","1,83 €"]]],
+["Despensa y lácteos",[["Gourmet Arroz largo 1 kg","1,20 €"],["Gourmet Macarrones 500 g","0,85 €"],["Gourmet Tomate triturado 390 g","0,54 €"],["Old El Paso Tortillas de trigo, 8 uds","1,99 €"],["Bimbo Pan de hamburguesa, 4 uds","1,89 €"],["Gourmet Queso rallado emmental 200 g","2,78 €"]]]
+];
+const AVISOS=[
+"<b>Seguridad en la cocina:</b> carne y pescado siempre bien hechos, huevo bien cuajado y ensalada y fruta muy bien lavadas.",
+"<b>Al recibir el pedido:</b> mira la fecha de caducidad de la carne picada, el pollo y los traseros. Lo que caduque antes del día en que se usa, congélalo y pásalo a la nevera la noche anterior.",
+"<b>Pescado congelado:</b> pásalo a la nevera la noche anterior. El del lunes, el domingo por la noche.",
+"<b>Revisa las etiquetas</b> de salsas y preparados antes de usarlos."
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const KEY="menu-"+SEMANA.id;
+let hechos=st.get(KEY)||{};
+const ini=new Date(SEMANA.inicio+"T00:00:00");
+const hoy=new Date();hoy.setHours(0,0,0,0);
+const dif=Math.round((hoy-ini)/864e5);
+const idxHoy=dif>=0&&dif<7?dif:-1;
+const tabs=[...DIAS.map((d,i)=>({id:"d"+i,label:d.n.slice(0,3)})),{id:"lista",label:"Compra"},{id:"avisos",label:"Avisos"}];
+const nav=document.getElementById("tabs"),main=document.getElementById("main");
+nav.innerHTML=tabs.map((t,i)=>`<button data-id="${t.id}" class="${i===idxHoy?"hoy":""}">${t.label}</button>`).join("");
+function banner(){
+ if(idxHoy>=0)return "";
+ if(dif<0)return `<div class="aviso"><b>El menú empieza el lunes 7 de diciembre.</b> El domingo 6 por la noche pasa la merluza del congelador a la nevera.</div>`;
+ return `<div class="aviso"><b>Este menú es de otra semana.</b> El menú nuevo aparecerá en esta misma página.</div>`;
+}
+function vDia(i){
+ const d=DIAS[i];
+ return banner()+`<article class="dia"><h2>${esc(d.n)}${i===idxHoy?" · hoy":""}</h2><p class="fecha">${esc(d.f)}</p>`+
+ d.p.map((p,j)=>`<section class="plato"><p class="tipo">${esc(p.t)}</p><h3>${esc(p.h)}</h3><div class="tags"><span>${esc(p.m)}</span>${p.g.map(g=>`<span>${esc(g)}</span>`).join("")}</div>
+ <h4>Ingredientes (para 2)</h4><ul>${p.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+ <h4>Pasos · márcalos al hacerlos</h4><ol class="pasos">${p.s.map((x,k)=>{const id=`${i}-${j}-${k}`;return `<li><label><input type="checkbox" data-k="${id}" ${hechos[id]?"checked":""}><span>${esc(x)}</span></label></li>`}).join("")}</ol></section>`).join("")+
+ `<div class="prep"><b>Para mañana</b>${esc(d.pr)}</div><button class="reset" data-reset="${i}">Desmarcar pasos de este día</button></article>`;
+}
+function vLista(){
+ return `<article class="lista"><h2>Lista de la compra</h2><p class="fecha" style="color:var(--soft)">Cesta de Amazon Fresh preparada el 1 de diciembre de 2026. Precios de ese día.</p>`+
+ LISTA.map(([cat,its])=>`<section><h3>${esc(cat)}</h3>${its.map(([n,p],k)=>{const id="L"+cat+k;return `<label><input type="checkbox" data-k="${esc(id)}" ${hechos[id]?"checked":""}><span>${esc(n)}</span><span class="pr">${esc(p)}</span></label>`}).join("")}</section>`).join("")+
+ `<div class="tot"><span>Subtotal en la cesta (18 productos)</span><span>63,30 €</span></div><p class="nota">Incluye 1,13 € de descuentos y envío gratis. Orégano y pimentón no están en la cesta: añádelos si no os quedan.</p></article>`;
+}
+function vAvisos(){return `<article class="avisos"><h2>Para tener en cuenta</h2><ul>${AVISOS.map(a=>`<li>${a}</li>`).join("")}</ul></article>`}
+function show(id){
+ nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+ main.innerHTML=id==="lista"?vLista():id==="avisos"?vAvisos():vDia(+id.slice(1));
+ window.scrollTo(0,0);
+}
+nav.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.id)});
+main.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;hechos[k]=e.target.checked;st.set(KEY,hechos)});
+main.addEventListener("click",e=>{const r=e.target.dataset.reset;if(r===undefined)return;Object.keys(hechos).forEach(k=>{if(k.startsWith(r+"-"))delete hechos[k]});st.set(KEY,hechos);show("d"+r)});
+show("d"+(idxHoy>=0?idxHoy:0));
+}
+</script>
+</body>
+</html>
