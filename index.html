@@ -111,7 +111,7 @@ const DIAS=[
 const LISTA=[
 ["Pescado",[["La Sirena Corazones de merluza sin piel y sin espinas 480 g","7,99 €"],["Lomo de salmón sin piel 250 g","7,99 €"],["Lomos de bacalao congelado 300 g","8,99 €"]]],
 ["Carne y huevos",[["Carnia Filete extrafino de ternera 350 g","7,04 €"],["Carnia Filetes de lomo de cerdo 400 g","2,52 €"],["Coren Pechuga fileteada de pollo 635 g","5,95 €"],["Roler Carne picada de vacuno 400 g","3,39 €"],["ElPozo Bacon en tiras 2 × 100 g","1,50 €"],["Roig 12 huevos L","3,55 €"]]],
-["Fruta, ensalada y setas",[["Cogollo lechuga romana 580 g","1,96 €"],["Tomate pera 950 g","1,90 €"],["Patata lavada 3 kg","3,37 €"],["Limón 1 kg","4,55 €"],["Ajos 230 g","2,17 €"],["Felixia Champiñón portobello 330 g","2,15 €"]]],
+["Fruta, ensalada y setas",[["Cogollo lechuga romana 580 g","1,96 €"],["Tomate pera 950 g","1,90 €"],["Patata roja 1,5 kg","2,39 €"],["Limón 1 kg","4,55 €"],["Ajos 230 g","2,17 €"],["Felixia Champiñón portobello 330 g","2,15 €"]]],
 ["Despensa y lácteos",[["Gourmet Arroz largo 1 kg","1,20 €"],["Rikissimo Gnocchi 500 g","1,48 €"],["Old El Paso Tortillas de trigo, 8 uds","1,99 €"],["Bimbo Pan maxi hamburguesa, 4 uds","1,99 €"],["Borges Almendras laminadas 200 g","4,45 €"],["Knorr Doble caldo de carne, 8 pastillas","1,02 €"],["Central Lechera Nata para cocinar 500 ml","2,29 €"],["Philadelphia Original 250 g","1,81 €"],["Gourmet Queso rallado emmental 200 g","2,78 €"]]]
 ];
 const AVISOS=[
@@ -148,7 +148,7 @@ function vDia(i){
 function vLista(){
  return `<article class="lista"><h2>Lista de la compra</h2><p class="fecha" style="color:var(--soft)">Cesta de Amazon Fresh preparada el 4 de diciembre de 2026. Precios de ese día.</p>`+
  LISTA.map(([cat,its])=>`<section><h3>${esc(cat)}</h3>${its.map(([n,p],k)=>{const id="L"+cat+k;return `<label><input type="checkbox" data-k="${esc(id)}" ${hechos[id]?"checked":""}><span>${esc(n)}</span><span class="pr">${esc(p)}</span></label>`}).join("")}</section>`).join("")+
- `<div class="tot"><span>Subtotal en la cesta (24 productos)</span><span>84,03 €</span></div><p class="nota">Con envío gratis. Aceite, sal, azúcar y pimentón no están en la cesta: añádelos si no os quedan.</p></article>`;
+ `<div class="tot"><span>Subtotal en la cesta (24 productos)</span><span>83,05 €</span></div><p class="nota">Con envío gratis. Aceite, sal, azúcar y pimentón no están en la cesta: añádelos si no os quedan.</p></article>`;
 }
 function vAvisos(){return `<article class="avisos"><h2>Para tener en cuenta</h2><ul>${AVISOS.map(a=>`<li>${a}</li>`).join("")}</ul></article>`}
 function show(id){
