@@ -63,62 +63,59 @@ ol.pasos input:checked+span{color:var(--soft);text-decoration:line-through}
 <body>
 <header>
   <h1>Menú de la semana</h1>
-  <p id="sub">Semana del 7 al 13 de diciembre de 2026 · para 2</p>
+  <p id="sub">Semana del 15 al 20 de diciembre de 2026 · para 2</p>
   <nav id="tabs" aria-label="Días"></nav>
 </header>
 <main id="main"></main>
 <script>
 {
-const SEMANA={inicio:"2026-12-07",id:"2026-12-07"};
+const SEMANA={inicio:"2026-12-15",id:"2026-12-15"};
 const DIAS=[
-{n:"Lunes",f:"7 de diciembre",p:[{t:"Cena",h:"Merluza al horno con patata y ensalada",m:"25 min",g:["pescado","sin espinas"],
- i:["Corazones de merluza sin piel ni espinas: unos 300 g (descongelados)","2 patatas medianas","1 diente de ajo","½ limón","Aceite de oliva y sal","Lechuga y 1 tomate para la ensalada"],
- s:["Precalienta el horno a 200 °C.","Pela las patatas y córtalas en dados. Ponlas en un recipiente con un chorrito de agua, tápalo y mételo 8 min al microondas.","Escúrrelas, pásalas a una bandeja de horno con aceite y sal y hornéalas 10 min.","Pon la merluza encima con el ajo picado, aceite, sal y el zumo del limón. Hornea 12-15 min, hasta que esté blanca por dentro y se separe en láminas.","Mientras, lava muy bien la lechuga y el tomate, córtalos y alíñalos."]}],
- pr:"Mañana toca ternera: ya está en la nevera. Mira la fecha de la pechuga de pollo: si caduca antes del viernes, congélala hoy."},
-{n:"Martes",f:"8 de diciembre",p:[{t:"Cena",h:"Ternera en salsa de almendras con arroz",m:"25 min",g:["receta de casa · HelloFresh 6","proteico"],
- i:["350 g de filetes extrafinos de ternera","150 g de arroz","Un puñado de almendras laminadas (unos 15 g)","200 ml de nata para cocinar","1 pastilla de caldo de carne disuelta en 100 ml de agua caliente","Opcional: ¼ de cebolla en tiras muy finas y una pizca de azúcar","Aceite de oliva y sal"],
- s:["Lleva a ebullición 320 ml de agua con sal, añade el arroz, baja a fuego medio-bajo y cuécelo tapado 11-13 min. Remuévelo y resérvalo tapado.","En una sartén sin aceite, tuesta las almendras a fuego medio 1-2 min, removiendo, hasta que se doren. Resérvalas. Ojo, se queman rápido.","Opcional: si ponéis cebolla, hazla en la sartén con un chorrito de aceite 2-3 min, añade la pizca de azúcar y sal y cocina 5-6 min más. Resérvala.","En la sartén con un chorrito de aceite a fuego medio-alto, sala la ternera y hazla 2-3 min por lado, hasta que esté hecha por dentro, sin nada rosa. Resérvala.","En la misma sartén pon la nata, el caldo y casi todas las almendras (y la cebolla si la usas). Cocina 1-2 min y tritúralo con la túrmix hasta que quede liso.","Vuelve a poner la salsa y la ternera en la sartén 1 min a fuego medio. Sirve con el arroz y las almendras que reservaste por encima."]}],
- pr:"Mañana tortilla: no hay que preparar nada."},
-{n:"Miércoles",f:"9 de diciembre",p:[{t:"Cena",h:"Tortilla francesa de queso con ensalada",m:"15 min",g:["rápido"],
- i:["4 huevos","40 g de queso rallado emmental","Aceite y sal","Lechuga y 1 tomate"],
- s:["Bate 2 huevos con una pizca de sal.","Echa el huevo en una sartén pequeña con un poco de aceite a fuego medio.","Cuando empiece a cuajar, pon la mitad del queso y dobla la tortilla.","Déjala hasta que esté bien cuajada por dentro: nada de huevo líquido. Repite con los otros 2 huevos.","Lava muy bien la lechuga y el tomate y prepara la ensalada."]}],
- pr:"Pasa el salmón del congelador a la nevera para que esté descongelado mañana."},
-{n:"Jueves",f:"10 de diciembre",p:[{t:"Cena",h:"Salmón al horno con patatas",m:"25 min",g:["pescado","sin espinas"],
- i:["Lomo de salmón sin piel, 250 g (descongelado)","2 patatas medianas","1 diente de ajo","½ limón","Aceite de oliva y sal"],
- s:["Precalienta el horno a 200 °C.","Patatas en dados, 8 min al microondas tapadas con un chorrito de agua.","Pásalas a la bandeja con aceite y sal y hornéalas 10 min.","Corta el salmón en 2 trozos y ponlo encima con ajo picado, aceite, sal y limón. Hornea 12-15 min, hasta que esté opaco por dentro."]}],
- pr:"Si congelaste la pechuga, pásala del congelador a la nevera para los wraps de mañana."},
-{n:"Viernes",f:"11 de diciembre",p:[{t:"Cena",h:"Wraps de pollo con lechuga, tomate y queso",m:"20 min",g:["rápido","el único pollo de la semana"],
- i:["Unos 350 g de pechuga (el resto, a congelar para otra semana)","4 tortillas de trigo","Lechuga y 1 tomate","40 g de queso rallado","1 diente de ajo, aceite y sal"],
- s:["Corta la pechuga en tiras.","Hazlas en la sartén con aceite, el ajo picado y sal 6-8 min, hasta que estén bien hechas por dentro.","Calienta cada tortilla unos 20 s por lado en una sartén seca.","Lava muy bien la lechuga y el tomate y córtalos.","Rellena las tortillas con pollo, lechuga, tomate y queso y enróllalas."]}],
- pr:"Mira la fecha de la carne picada y del bacon: se usan mañana."},
-{n:"Sábado",f:"12 de diciembre",p:[
- {t:"Comida",h:"Gnocchis cremosos con bacon y portobellos",m:"20 min",g:["receta de casa · HelloFresh 1","5/5 los dos","sin harissa"],
- i:["400 g de gnocchi","100 g de bacon en tiras (1 de los 2 paquetes)","250 g de champiñones portobello","2 cucharadas colmadas de queso crema","50 ml de agua","1 diente de ajo (en lugar de la chalota)","Opcional: una pizca de pimentón dulce (en lugar de la harissa)","Aceite de oliva y sal"],
- s:["En una sartén con un chorrito de aceite a fuego medio-alto, dora el bacon 3-4 min, hasta que esté bien hecho. Resérvalo y quita el exceso de grasa.","En la misma sartén con un chorrito de aceite, saltea los gnocchis a fuego medio 4-5 min, removiendo, hasta que estén dorados. Resérvalos.","Limpia los portobellos con un paño húmedo, quítales el pie y córtalos en láminas. Saltea el ajo picado 1 min y luego los portobellos 3-4 min. Sal.","Si usas pimentón, añade la pizca y remueve 30 s. Agrega el queso crema y mezcla.","Añade los gnocchis, la mitad del bacon y el agua. Cocina 2-3 min, hasta que la salsa reduzca y los cubra.","Sirve con el resto del bacon por encima."]},
- {t:"Cena",h:"Hamburguesas caseras con ensalada",m:"25 min",g:["proteico"],
- i:["400 g de carne picada de vacuno","1 huevo","½ diente de ajo muy picado","2 panes de hamburguesa","Lechuga y 1 tomate","Sal"],
- s:["Mezcla la carne con el huevo, el ajo y sal. Forma 2 hamburguesas y aplástalas un poco para que no queden muy gruesas.","Hazlas en la plancha a fuego medio 6-7 min por lado, hasta que el centro no esté nada rosa.","Tuesta un poco el pan.","Monta con lechuga y tomate bien lavados."]}],
- pr:"Pasa el bacalao del congelador a la nevera para la cena de mañana."},
-{n:"Domingo",f:"13 de diciembre",p:[
- {t:"Comida",h:"Lomo de cerdo en salsa cremosa con patatas al horno",m:"35 min",g:["receta de casa · HelloFresh 26","sin zanahoria"],
- i:["400 g de filetes de lomo de cerdo (4 uds)","400 g de patatas","200 ml de nata para cocinar","1 pastilla de caldo de carne disuelta en 100 ml de agua caliente","1 diente de ajo (o ¼ de cebolla en tiras muy finas, si os apetece)","Aceite de oliva y sal"],
- s:["Precalienta el horno a 220 °C. Corta las patatas en dados de 2-3 cm, ponlas en una bandeja con papel de horno, con aceite y sal, y hornéalas 20-25 min, removiendo a mitad.","En una sartén con un chorrito de aceite a fuego medio-alto, sala el lomo y márcalo 1-2 min por lado. Resérvalo.","En la misma sartén, dora el ajo (o la poca cebolla) 1-2 min. Añade la nata y el caldo, lleva a ebullición y cocina a fuego bajo 2-3 min, hasta que la salsa espese.","Vuelve a poner el lomo en la sartén y cocínalo a fuego bajo 2-3 min, dándole la vuelta, hasta que esté bien hecho por dentro, sin nada rosa.","Sirve el lomo con las patatas y cúbrelo con la salsa."]},
- {t:"Cena",h:"Bacalao al horno con tomate y arroz",m:"25 min",g:["pescado","sin espinas"],
- i:["Lomos de bacalao, 300 g (descongelados)","2 tomates","1 diente de ajo","150 g de arroz","Aceite de oliva y sal"],
- s:["Cuece el arroz como el martes (11-13 min tapado).","Precalienta el horno a 200 °C. Ralla los tomates en una fuente con aceite, ajo picado y sal.","Pon el bacalao encima y hornéalo unos 15 min, hasta que esté opaco y se separe en láminas.","Sirve el bacalao con su tomate y el arroz al lado."]}],
+{n:"Martes",f:"15 de diciembre",p:[{t:"Cena",h:"Nuggets de pollo caseros con patatas y cogollos",m:"30 min",g:["receta de casa · R080","Javi 10/5 · Jana 5/5","pizca de pimentón"],
+ i:["250-300 g de pechuga de pollo en trozos","400 g de patatas","50 g de panko","1 huevo","1 cucharadita de harina","Una pizca de pimentón dulce y otra de tomillo (opcional)","Cogollos de lechuga","Salsa: 2 cucharadas de mayonesa, 1 cucharadita de mostaza y 1 de miel","Aceite para freír (unos 150 ml) y sal"],
+ s:["Precalienta el horno a 220 °C. Corta las patatas en gajos de 1-2 cm y mézclalas con la harina, la pizca de pimentón, el tomillo, un chorrito de aceite y sal. Hornéalas en una bandeja con papel 20-25 min, dándoles la vuelta a mitad.","Lava los cogollos, córtalos por la mitad a lo largo y márcalos en una sartén con un chorrito de aceite a fuego medio-alto 2 min por lado. Resérvalos.","Seca el pollo y sálalo. Pásalo por el huevo batido y después por el panko.","Calienta el aceite para freír en un cazo a fuego medio y fríe los nuggets 4-5 min, dándoles la vuelta, hasta que estén dorados y bien hechos por dentro, sin nada rosa. Escúrrelos en papel de cocina.","Mezcla la mayonesa con la mostaza y la miel y sirve todo junto."]}],
+ pr:"Pasa la merluza del congelador a la nevera para mañana."},
+{n:"Miércoles",f:"16 de diciembre",p:[{t:"Cena",h:"Merluza con salsa de naranja y miel, puré y rúcula",m:"25 min",g:["receta de casa · R048","Javi 5/5 · Jana 4/5","pescado","sin chalota"],
+ i:["250 g de merluza sin piel ni espinas (descongelada)","400 g de patatas","1 naranja","1 cucharada de miel","½ pastilla de caldo disuelta en 50 ml de agua caliente","2 cucharadas de mantequilla (1 para la salsa y 1 para el puré)","50 g de rúcula","Aceite, vinagre balsámico y sal"],
+ s:["Pela las patatas, córtalas en dados de 2 cm y cuécelas en agua con sal 15-18 min, hasta que estén blandas.","Exprime la naranja. En una sartén, funde 1 cucharada de mantequilla, añade el zumo, el caldo y la miel y deja hervir 2 min, removiendo, hasta que espese. Reserva la salsa.","Seca la merluza y sálala. En la sartén con un chorrito de aceite a fuego medio, hazla 3 min por el lado de la piel y 2-3 min por el otro, hasta que esté opaca y se separe en láminas.","Escurre las patatas y aplástalas con la otra cucharada de mantequilla y sal.","Lava muy bien la rúcula y alíñala con aceite, balsámico y sal. Sirve la merluza con la salsa, el puré y la ensalada."]}],
+ pr:"Mira la fecha del solomillo y de las chuletas: si caducan antes del fin de semana, congélalos y pásalos a la nevera la noche anterior."},
+{n:"Jueves",f:"17 de diciembre",p:[{t:"Cena",h:"Banh Mi de ternera",m:"30 min",g:["receta de casa · R032","Javi 5+/5 · Jana 5/5","sin chile ni cilantro"],
+ i:["2 baguettes pequeñas","300-350 g de filete de ternera","1 diente de ajo","2 cucharadas de salsa de soja","1 pepino (opcional)","Encurtido rápido: 2 cucharadas de vinagre, 1 cucharadita de sal y 1 de azúcar","3 cucharadas de mayonesa","Unas hojas de lechuga"],
+ s:["Corta la ternera en tiras de 1 cm y mézclala con el ajo rallado y 1 cucharada de soja. Deja que repose 10 min.","Lava el pepino, córtalo en medias lunas finas y mézclalo con el vinagre, la sal y el azúcar. Resérvalo hasta montar.","Mezcla la mayonesa con la otra cucharada de soja.","En una sartén muy caliente con un chorrito de aceite, saltea la ternera 3-4 min, hasta que esté bien hecha, sin nada rosa.","Abre las baguettes y tuéstalas. Úntalas con la salsa y rellénalas con la ternera, el pepino escurrido y la lechuga lavada."]}],
+ pr:"Pasa el salmón del congelador a la nevera para mañana."},
+{n:"Viernes",f:"18 de diciembre",p:[{t:"Cena",h:"Salmón con glaseado de hoisin y lima, arroz y ensalada",m:"20 min",g:["receta de casa · R046","nueva","pescado","sin pak choi"],
+ i:["250 g de lomo de salmón sin piel (descongelado)","150 g de arroz","2 cucharadas de salsa hoisin (sin chile, mira la etiqueta)","½ lima","Opcional: 2 cucharadas de mayonesa con ralladura de lima","Lechuga y pepino para la ensalada","Aceite y sal"],
+ s:["Lleva a ebullición 300 ml de agua con sal, añade el arroz y cuécelo a fuego medio-bajo 12 min. Déjalo reposar tapado.","Mezcla la hoisin con un chorrito de agua y el zumo de la lima.","Corta el salmón en 2 trozos, sálalo y hazlo en una sartén con un chorrito de aceite a fuego medio-alto 3-4 min por lado, hasta que esté opaco por dentro.","Añade la salsa a la sartén y cocina 30 s, hasta que espese y cubra el salmón.","Sírvelo con el arroz, la ensalada bien lavada y, si quieres, la mayonesa de lima."]}],
+ pr:"Pasa el bacalao del congelador a la nevera para mañana."},
+{n:"Sábado",f:"19 de diciembre",p:[
+ {t:"Comida",h:"Bacalao a la bilbaína (sin guindilla) con patatas gratinadas",m:"40 min",g:["receta de casa · R040","Javi 5/5 · Jana 4/5","pescado"],
+ i:["300 g de lomos de bacalao (descongelados)","400 g de patatas","200 ml de nata para cocinar","20-30 g de queso rallado","Una pizca de nuez moscada (opcional)","2 dientes de ajo","1 cucharadita de vinagre","Aceite y sal"],
+ s:["Precalienta el horno a 220 °C con gratinador. Pela las patatas, córtalas en rodajas de 0,5-1 cm y cuécelas en agua con sal 15-18 min.","Sala el bacalao, ponlo con la piel hacia abajo en una bandeja con papel, échale un chorrito de aceite y hornéalo 12-15 min, hasta que esté opaco por dentro.","Escurre las patatas en una fuente engrasada, aplástalas un poco y cúbrelas con la nata mezclada con la nuez moscada y sal. Pon el queso por encima y gratina 14-16 min.","Para la bilbaína, dora el ajo laminado en un buen chorrito de aceite a fuego medio 1-2 min. Fuera del fuego, añade el vinagre.","Sirve el bacalao con el aceite de ajo por encima y las patatas al lado."]},
+ {t:"Cena",h:"Solomillo de cerdo con gnocchis, mozzarella y rúcula",m:"25 min",g:["receta de casa · R022","nueva"],
+ i:["250-300 g de solomillo de cerdo","400 g de gnocchi","125 g de mozzarella (pasteurizada)","50 g de rúcula","1 cucharada de mantequilla","Aceite, vinagre y sal"],
+ s:["En una sartén con un chorrito de aceite a fuego medio, sala el solomillo y hazlo 10-12 min, girándolo, hasta que esté bien hecho por dentro, sin nada rosa. Déjalo reposar y córtalo en medallones de 1 cm.","En la misma sartén, con aceite y la mantequilla, dora los gnocchis 4-5 min, removiendo.","Lava muy bien la rúcula y alíñala con aceite, vinagre y sal.","Sirve los gnocchis y la rúcula y pon encima el solomillo y la mozzarella desmenuzada."]}],
+ pr:"Mañana chuletas y hamburguesas: ya están en la nevera."},
+{n:"Domingo",f:"20 de diciembre",p:[
+ {t:"Comida",h:"Chuleta de cerdo con manzana y maíz y puré de boniato",m:"25 min",g:["receta de casa · R020","Javi 5/5 · Jana 5/5"],
+ i:["2 chuletas de cerdo (unos 300 g)","400 g de boniato","1 manzana","1 lata pequeña de maíz dulce (unos 140 g escurrido)","1 yogur natural","1 cucharada de miel","1 cucharada de mantequilla","Aceite y sal"],
+ s:["Pela el boniato, córtalo en dados de 2 cm y cuécelo en agua con sal 15-18 min.","Pela la manzana y córtala en dados de 1 cm. Saltéala en una sartén con la mantequilla 3 min, añade el maíz escurrido y sal y deja 3-5 min más, hasta que se dore. Resérvalo.","Sala las chuletas y hazlas en la sartén con un chorrito de aceite a fuego medio 4-5 min por lado, hasta que estén bien hechas por dentro.","Mezcla el yogur con la miel, un chorrito de aceite y sal.","Escurre el boniato y aplástalo con un poco de mantequilla o aceite y sal. Sirve la chuleta con el puré, la manzana con maíz y la salsa de yogur."]},
+ {t:"Cena",h:"Hamburguesa de ternera con salsa de ciruela y patatas",m:"35 min",g:["receta de casa · R028","Javi 4/5 · Jana 4/5"],
+ i:["300-400 g de carne picada de vacuno","2 panes de hamburguesa","50 g de mermelada de ciruela","100 g de queso feta (pasteurizado)","2 cucharadas de mayonesa","400 g de patatas","3 dientes de ajo","Unas hojas de lechuga","Aceite y sal"],
+ s:["Precalienta el horno a 220 °C. Corta las patatas en gajos, mézclalas con 1 ajo rallado, aceite y sal y hornéalas 20-25 min con 2 ajos enteros sin pelar al lado de la bandeja.","Mezcla la mayonesa con el feta desmenuzado. Cuando salgan los ajos asados, pélalos y aplástalos dentro de la salsa.","Forma 2 hamburguesas, sálalas y hazlas en una sartén a fuego medio 5-6 min por lado, hasta que estén bien hechas, sin nada rosa. Pon la mermelada encima y tapa la sartén 1 min.","Tuesta los panes y monta: salsa, lechuga bien lavada y hamburguesa."]}],
  pr:"Fin de la semana. Pídeme el menú de la próxima."}
 ];
 const LISTA=[
-["Pescado",[["La Sirena Corazones de merluza sin piel y sin espinas 480 g","7,99 €"],["Lomo de salmón sin piel 250 g","7,99 €"],["Lomos de bacalao congelado 300 g","8,99 €"]]],
-["Carne y huevos",[["Carnia Filete extrafino de ternera 350 g","7,04 €"],["Carnia Filetes de lomo de cerdo 400 g","2,52 €"],["Coren Pechuga fileteada de pollo 635 g","5,95 €"],["Roler Carne picada de vacuno 400 g","3,39 €"],["ElPozo Bacon en tiras 2 × 100 g","1,50 €"],["Roig 12 huevos L","3,55 €"]]],
-["Fruta, ensalada y setas",[["Cogollo lechuga romana 580 g","1,96 €"],["Tomate pera 950 g","1,90 €"],["Patata roja 1,5 kg","2,39 €"],["Limón 1 kg","4,55 €"],["Ajos 230 g","2,17 €"],["Felixia Champiñón portobello 330 g","2,15 €"]]],
-["Despensa y lácteos",[["Gourmet Arroz largo 1 kg","1,20 €"],["Rikissimo Gnocchi 500 g","1,48 €"],["Old El Paso Tortillas de trigo, 8 uds","1,99 €"],["Bimbo Pan maxi hamburguesa, 4 uds","1,99 €"],["Borges Almendras laminadas 200 g","4,45 €"],["Knorr Doble caldo de carne, 8 pastillas","1,02 €"],["Central Lechera Nata para cocinar 500 ml","2,29 €"],["Philadelphia Original 250 g","1,81 €"],["Gourmet Queso rallado emmental 200 g","2,78 €"]]]
+["Pescado",[["Merluza sin piel ni espinas (unos 250 g)","—"],["Lomo de salmón sin piel 250 g","—"],["Lomos de bacalao 300 g","—"]]],
+["Carne y huevos",[["Pechuga de pollo en trozos (250-300 g)","—"],["Filete extrafino de ternera (unos 350 g)","—"],["Solomillo de cerdo (250-300 g)","—"],["Chuletas de cerdo, 2 uds","—"],["Carne picada de vacuno 400 g","—"],["Huevos (solo 1 para los nuggets; si os quedan, no hace falta)","—"]]],
+["Fruta y ensalada",[["Patatas 2 kg","—"],["Boniato (unos 400 g)","—"],["Cogollos de lechuga","—"],["Rúcula 100 g","—"],["Pepino 1","—"],["Naranja 1","—"],["Lima 1","—"],["Manzana 1","—"]]],
+["Lácteos",[["Nata para cocinar 200 ml","—"],["Queso rallado","—"],["Mozzarella 125 g","—"],["Queso feta 100 g","—"],["Yogur natural","—"],["Mantequilla","—"]]],
+["Despensa y pan",[["Panko","—"],["Gnocchi 400-500 g","—"],["Maíz dulce, lata pequeña","—"],["Mayonesa","—"],["Mostaza","—"],["Miel","—"],["Salsa de soja","—"],["Salsa hoisin (sin chile)","—"],["Mermelada de ciruela","—"],["Baguettes pequeñas, 2","—"],["Pan de hamburguesa, 2","—"]]]
 ];
 const AVISOS=[
 "<b>Recetas de casa (HelloFresh):</b> adaptadas sin harissa, sin zanahoria y con la cebolla opcional. Toda la carne, bien hecha.",
 "<b>Seguridad en la cocina:</b> carne y pescado siempre bien hechos, huevo bien cuajado y ensalada y fruta muy bien lavadas.",
-"<b>Al recibir el pedido:</b> mira la fecha de caducidad de la carne picada, el pollo y los traseros. Lo que caduque antes del día en que se usa, congélalo y pásalo a la nevera la noche anterior.",
-"<b>Pescado congelado:</b> pásalo a la nevera la noche anterior. El del lunes, el domingo por la noche.",
+"<b>Al recibir el pedido:</b> mira la fecha de caducidad de la carne. Lo que caduque antes del día en que se usa, congélalo y pásalo a la nevera la noche anterior.",
+"<b>Pescado congelado:</b> pásalo a la nevera la noche anterior.",
 "<b>Revisa las etiquetas</b> de salsas y preparados antes de usarlos."
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -128,13 +125,13 @@ let hechos=st.get(KEY)||{};
 const ini=new Date(SEMANA.inicio+"T00:00:00");
 const hoy=new Date();hoy.setHours(0,0,0,0);
 const dif=Math.round((hoy-ini)/864e5);
-const idxHoy=dif>=0&&dif<7?dif:-1;
+const idxHoy=dif>=0&&dif<DIAS.length?dif:-1;
 const tabs=[...DIAS.map((d,i)=>({id:"d"+i,label:d.n.slice(0,3)})),{id:"lista",label:"Compra"},{id:"avisos",label:"Avisos"}];
 const nav=document.getElementById("tabs"),main=document.getElementById("main");
 nav.innerHTML=tabs.map((t,i)=>`<button data-id="${t.id}" class="${i===idxHoy?"hoy":""}">${t.label}</button>`).join("");
 function banner(){
  if(idxHoy>=0)return "";
- if(dif<0)return `<div class="aviso"><b>El menú empieza el lunes 7 de diciembre.</b> El domingo 6 por la noche pasa la merluza del congelador a la nevera.</div>`;
+ if(dif<0)return `<div class="aviso"><b>El menú empieza el martes 15 de diciembre.</b> Hoy cenáis con lo que haya en casa.</div>`;
  return `<div class="aviso"><b>Este menú es de otra semana.</b> El menú nuevo aparecerá en esta misma página.</div>`;
 }
 function vDia(i){
@@ -146,9 +143,9 @@ function vDia(i){
  `<div class="prep"><b>Para mañana</b>${esc(d.pr)}</div><button class="reset" data-reset="${i}">Desmarcar pasos de este día</button></article>`;
 }
 function vLista(){
- return `<article class="lista"><h2>Lista de la compra</h2><p class="fecha" style="color:var(--soft)">Cesta de Amazon Fresh preparada el 4 de diciembre de 2026. Precios de ese día.</p>`+
+ return `<article class="lista"><h2>Lista de la compra</h2><p class="fecha" style="color:var(--soft)">Lista para el pedido de esta semana. Precios y disponibilidad sin comprobar.</p>`+
  LISTA.map(([cat,its])=>`<section><h3>${esc(cat)}</h3>${its.map(([n,p],k)=>{const id="L"+cat+k;return `<label><input type="checkbox" data-k="${esc(id)}" ${hechos[id]?"checked":""}><span>${esc(n)}</span><span class="pr">${esc(p)}</span></label>`}).join("")}</section>`).join("")+
- `<div class="tot"><span>Subtotal en la cesta (24 productos)</span><span>83,05 €</span></div><p class="nota">Con envío gratis. Aceite, sal, azúcar y pimentón no están en la cesta: añádelos si no os quedan.</p></article>`;
+ `<div class="tot"><span>En casa (no comprar)</span><span>arroz, caldo</span></div><p class="nota">También os hace falta aceite, sal, vinagre, azúcar y ajo. Pimentón y tomillo, opcionales.</p></article>`;
 }
 function vAvisos(){return `<article class="avisos"><h2>Para tener en cuenta</h2><ul>${AVISOS.map(a=>`<li>${a}</li>`).join("")}</ul></article>`}
 function show(id){
